@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://wtypn0ni8xmt"]
+[gd_scene load_steps=11 format=3 uid="uid://wtypn0ni8xmt"]
 
 [ext_resource type="Script" uid="uid://bkf7oagjnnixe" path="res://charecter.gd" id="1_3yoh6"]
 
@@ -14,9 +14,12 @@ size = Vector2(1153, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3yoh6"]
 size = Vector2(253, 20)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ml6lm"]
+size = Vector2(33, 210)
+
 [sub_resource type="Curve" id="Curve_3yoh6"]
 _limits = [-1600.0, 1600.0, 0.0, 1.0]
-_data = [Vector2(0, -448.822), 0.0, 0.0, 0, 0, Vector2(0.229567, 5.48181), 0.0, 0.0, 0, 0, Vector2(0.263221, 5.48181), 0.0, 0.0, 0, 0, Vector2(0.338942, 477.602), 0.0, 0.0, 0, 0, Vector2(0.375, 1600), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, -540.531), 0.0, 0.0, 0, 0, Vector2(0.229567, 5.48181), 0.0, 0.0, 0, 0, Vector2(0.263221, 5.48181), 0.0, 0.0, 0, 0, Vector2(0.308894, 713.96), 0.0, 0.0, 0, 0, Vector2(0.370192, 1047.32), 0.0, 0.0, 0, 0]
 point_count = 5
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_pu0mx"]
@@ -50,7 +53,7 @@ position = Vector2(566.5, 0)
 shape = SubResource("RectangleShape2D_pu0mx")
 
 [node name="Floor2" type="StaticBody2D" parent="." groups=["floor"]]
-position = Vector2(547, 452)
+position = Vector2(554, 577)
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Floor2"]
@@ -62,9 +65,49 @@ texture = SubResource("PlaceholderTexture2D_3yoh6")
 position = Vector2(116.5, 0)
 shape = SubResource("RectangleShape2D_3yoh6")
 
+[node name="Floor4" type="StaticBody2D" parent="." groups=["floor"]]
+position = Vector2(220, 514)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor4"]
+position = Vector2(116.5, 0)
+scale = Vector2(253, 20)
+texture = SubResource("PlaceholderTexture2D_3yoh6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor4"]
+position = Vector2(116.5, 0)
+shape = SubResource("RectangleShape2D_3yoh6")
+
+[node name="Floor5" type="StaticBody2D" parent="." groups=["floor"]]
+position = Vector2(533, 437)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor5"]
+position = Vector2(116.5, 0)
+scale = Vector2(253, 20)
+texture = SubResource("PlaceholderTexture2D_3yoh6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor5"]
+position = Vector2(116.5, 0)
+shape = SubResource("RectangleShape2D_3yoh6")
+
+[node name="Floor3" type="StaticBody2D" parent="." groups=["floor"]]
+position = Vector2(1040, 441)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor3"]
+position = Vector2(6.5, 95)
+scale = Vector2(33, -210)
+texture = SubResource("PlaceholderTexture2D_3yoh6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor3"]
+position = Vector2(6.5, 95)
+shape = SubResource("RectangleShape2D_ml6lm")
+
 [node name="Charecter" type="CharacterBody2D" parent="."]
 position = Vector2(55, 0)
 script = ExtResource("1_3yoh6")
+move_speed = 350
 jump_curve = SubResource("Curve_3yoh6")
 
 [node name="Sprite2D" type="Sprite2D" parent="Charecter"]
@@ -77,4 +120,8 @@ shape = SubResource("CapsuleShape2D_ml6lm")
 
 [node name="JumpStartTimer" type="Timer" parent="Charecter"]
 wait_time = 0.146
+one_shot = true
+
+[node name="WallTimer" type="Timer" parent="Charecter"]
+wait_time = 2.0
 one_shot = true
